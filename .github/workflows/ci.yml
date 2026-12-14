@@ -21,6 +21,7 @@ jobs:
           - _12_week_12_testing_quality_assurance
           - _13_week_13_ci_cd_automation
           - _14_week_14_deployment_monitoring
+          - _15_week_15_secure_mobile_development
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2

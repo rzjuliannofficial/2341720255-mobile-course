@@ -168,7 +168,7 @@ Format penamaan direktori setiap modul praktikum menggunakan konvensi `_XX_week_
 | **12** | Testing & Quality Assurance (Unit, Widget, Golden) |  ✅ Selesai  |  [Modul 12](./_12_week_12_testing_quality_assurance/README.md)  |
 | **13** | CI/CD Pipeline & Automated Build Workflows         |  ✅ Selesai  |       [Modul 13](./_13_week_13_ci_cd_automation/README.md)       |
 | **14** | Deployment, App Store Prep & Monitoring            |  ✅ Selesai  |      [Modul 14](./_14_week_14_deployment_monitoring/README.md)      |
-| **15** | Secure Mobile Development & Data Encryption        | ⏳ Terjadwal |                                        -                                        |
+| **15** | Secure Mobile Development & Data Encryption        |  ✅ Selesai  |    [Modul 15](./_15_week_15_secure_mobile_development/README.md)    |
 | **16** | Final Project Expo, Showcase & Portfolio           | ⏳ Terjadwal |                                        -                                        |
 
 ---
