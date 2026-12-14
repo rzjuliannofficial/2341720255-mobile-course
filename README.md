@@ -113,7 +113,7 @@ Format penamaan direktori setiap modul praktikum menggunakan konvensi `_XX_week_
 ├── _11_week_11_performance_optimization/
 │   ├── README.md
 │   ├── lib/
-│   ├── docs/
+│   ├── test/
 │   └── screenshots/
 ├── _12_week_12_testing_quality_assurance/
 │   ├── README.md
@@ -163,7 +163,7 @@ Format penamaan direktori setiap modul praktikum menggunakan konvensi `_XX_week_
 | **08** | Mid-Project Review & Architecture Audit            |  ✅ Selesai  |       [Modul 08](./_08_week_8_mid_project_review/README.md)       |
 | **09** | AI-Assisted Development Workflows                  |  ✅ Selesai  |     [Modul 09](./_09_week_9_ai_assisted_development/README.md)     |
 | **10** | AI Feature Integration & Smart Services            |  ✅ Selesai  |     [Modul 10](./_10_week_10_ai_feature_integration/README.md)     |
-| **11** | Performance Optimization & Memory Profiling        | ⏳ Terjadwal |                                        -                                        |
+| **11** | Performance Optimization & Memory Profiling        |  ✅ Selesai  |    [Modul 11](./_11_week_11_performance_optimization/README.md)    |
 | **12** | Testing & Quality Assurance (Unit, Widget, Golden) | ⏳ Terjadwal |                                        -                                        |
 | **13** | CI/CD Pipeline & Automated Build Workflows         | ⏳ Terjadwal |                                        -                                        |
 | **14** | Deployment, App Store Prep & Monitoring            | ⏳ Terjadwal |                                        -                                        |

@@ -17,6 +17,7 @@ jobs:
           - _08_week_8_mid_project_review
           - _09_week_9_ai_assisted_development
           - _10_week_10_ai_feature_integration
+          - _11_week_11_performance_optimization
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
