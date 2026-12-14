@@ -16,6 +16,7 @@ jobs:
           - _07_week_7_clean_architecture
           - _08_week_8_mid_project_review
           - _09_week_9_ai_assisted_development
+          - _10_week_10_ai_feature_integration
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
