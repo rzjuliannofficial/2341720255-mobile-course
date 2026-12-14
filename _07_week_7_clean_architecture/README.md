@@ -1,13 +1,15 @@
+
 # Laporan Praktikum Minggu 7: Clean Architecture & SOLID
 
-| Data Mahasiswa     | Keterangan                                              |
-| :----------------- | :------------------------------------------------------ |
-| **Mata Kuliah**    | Pemrograman Mobile                                      |
-| **Dosen Pengampu** | Agung Nugroho Pramudhita, S.T., M.T.                    |
-| **Nama Mahasiswa** | Nabhan Rizqi Julian Saputro                             |
-| **NIM**            | `2341720255`                                            |
-| **Kelas**          | TI - 3F                                                 |
-| **Minggu / Modul** | Minggu 07 - Clean Architecture & SOLID                  |
+
+| Data Mahasiswa     | Keterangan                             |
+| :------------------- | :--------------------------------------- |
+| **Mata Kuliah**    | Pemrograman Mobile                     |
+| **Dosen Pengampu** | Agung Nugroho Pramudhita, S.T., M.T.   |
+| **Nama Mahasiswa** | Nabhan Rizqi Julian Saputro            |
+| **NIM**            | `2341720255`                           |
+| **Kelas**          | TI - 3F                                |
+| **Minggu / Modul** | Minggu 07 - Clean Architecture & SOLID |
 
 ---
 
@@ -63,6 +65,7 @@
 ### 1. Skenario 1: Dependency Injection dengan Riverpod
 
 - Memusatkan seluruh penyuntikan dependensi pada [lib/features/notes/presentation/providers/notes_providers.dart](file:///c:/laragon/www/Kuliah/2341720255-mobile-course/_07_week_7_clean_architecture/lib/features/notes/presentation/providers/notes_providers.dart):
+
   - `noteRepositoryProvider`: Menyediakan instance `NoteRepositoryImpl` dengan menginjeksi `openNotesDb`.
   - `getNotesProvider`, `addNoteProvider`, `deleteNoteProvider`: Use case hanya menerima abstraksi `NoteRepository`, bukan kelas konkret.
   - `notesNotifierProvider`: Mengelola status UI secara asinkron (*AsyncLoading*, *AsyncData*, *AsyncError*) dan mengeksekusi operasi penambahan atau penghapusan catatan.
@@ -77,6 +80,7 @@
 
 - `NotesPage` diimplementasikan sebagai `ConsumerWidget` murni yang tidak mengimpor SQL, Dio, maupun parsing JSON mentah.
 - UI hanya merespons state reaktif dari `notesNotifierProvider`:
+
   - **Loading State**: Menampilkan `CircularProgressIndicator`.
   - **Error State**: Menampilkan pesan `Failure` yang ramah pengguna dengan tombol *Coba Lagi* (`onRetry`).
   - **Empty State**: Menampilkan ilustrasi dan ajakan membuat catatan baru.
@@ -90,6 +94,7 @@
 ### 3. Skenario 3: Verifikasi Sterilitas Tiga Grep
 
 - Melakukan pengujian audit dependensi otomatis menggunakan perintah grep (*ripgrep / Select-String*):
+
   1. **Pemeriksaan 1 (Presentation Sterility)**: Memastikan folder `presentation/` dan `pages/` tidak memanggil `Dio`, `openDatabase`, `getDatabasesPath`, `FlutterSecureStorage`, `SharedPreferences`, atau `jsonDecode` secara langsung. Hasil: **0 Pelanggaran (Steril 100%)**.
   2. **Pemeriksaan 2 (Domain Sterility)**: Memastikan folder `domain/` dan `lib/core/` bebas dari import `package:flutter`, `package:dio`, `package:sqflite`, maupun `package:firebase`. Hasil: **0 Pelanggaran (Steril 100%)**.
   3. **Pemeriksaan 3 (Static Analysis)**: Menjalankan `flutter analyze` untuk memastikan kode bebas dari lint warning dan error. Hasil: **No issues found (Lolos)**.
@@ -104,19 +109,21 @@
 Sesuai instruksi penataan kode (Clean Architecture & Refactoring):
 
 1. **Penerapan Clean Architecture pada Fitur Kedua (`announcements`)**:
+
    - Menerapkan arsitektur *feature-first* serupa pada folder [lib/features/announcements/](file:///c:/laragon/www/Kuliah/2341720255-mobile-course/_07_week_7_clean_architecture/lib/features/announcements/):
+
      - **Domain**: Entitas [announcement.dart](file:///c:/laragon/www/Kuliah/2341720255-mobile-course/_07_week_7_clean_architecture/lib/features/announcements/domain/entities/announcement.dart), kontrak abstraksi [announcement_repository.dart](file:///c:/laragon/www/Kuliah/2341720255-mobile-course/_07_week_7_clean_architecture/lib/features/announcements/domain/repositories/announcement_repository.dart), dan use case [get_announcements.dart](file:///c:/laragon/www/Kuliah/2341720255-mobile-course/_07_week_7_clean_architecture/lib/features/announcements/domain/usecases/get_announcements.dart) yang mendukung filter kategori.
      - **Data**: Model [announcement_model.dart](file:///c:/laragon/www/Kuliah/2341720255-mobile-course/_07_week_7_clean_architecture/lib/features/announcements/data/models/announcement_model.dart), data source [announcements_remote_source.dart](file:///c:/laragon/www/Kuliah/2341720255-mobile-course/_07_week_7_clean_architecture/lib/features/announcements/data/datasources/announcements_remote_source.dart), dan implementasi [announcement_repository_impl.dart](file:///c:/laragon/www/Kuliah/2341720255-mobile-course/_07_week_7_clean_architecture/lib/features/announcements/data/repositories/announcement_repository_impl.dart).
      - **Presentation**: Provider DI [announcements_providers.dart](file:///c:/laragon/www/Kuliah/2341720255-mobile-course/_07_week_7_clean_architecture/lib/features/announcements/presentation/providers/announcements_providers.dart) dan halaman [announcements_page.dart](file:///c:/laragon/www/Kuliah/2341720255-mobile-course/_07_week_7_clean_architecture/lib/features/announcements/presentation/pages/announcements_page.dart) dengan chips filter kategori (*Semua, Akademik, Beasiswa, Event, Umum*) serta penanda pengumuman penting (*urgent*).
    - **Bukti Screenshot**:
 
      ![Refactoring - Fitur Pengumuman Kampus Clean Architecture](screenshots/03_announcements_feature.png)
-
 2. **Ekstraksi Fungsi Murni ke `lib/core/format.dart`**:
+
    - Memindahkan seluruh logika manipulasi tanggal dan parsing rute ke [lib/core/format.dart](file:///c:/laragon/www/Kuliah/2341720255-mobile-course/_07_week_7_clean_architecture/lib/core/format.dart) (`formatDateTime`, `formatTimeAgo`, `normalizeRoute`, dan `parseIdFromPath`).
    - Fungsi-fungsi murni ini dapat diuji secara independen melalui unit test tanpa memerlukan context widget Flutter.
-
 3. **Penerjemahan Exception Jaringan & Database ke Domain `Failure`**:
+
    - Repository membungkus seluruh error teknis (SQLite error, HTTP 404/500, timeout) ke dalam turunan `Failure` (`LocalFailure`, `NetworkFailure`, `ServerFailure`).
    - Lapisan presentation tidak pernah menerima raw `Exception` atau `DioException`, melainkan pesan kesalahan yang ramah pengguna.
 
@@ -146,33 +153,36 @@ Jelaskan trade-off setiap keputusan.
 
 ### 2. Analisis Perbandingan: Feature-First vs Layer-First
 
-| Kriteria / Aspek | Layer-First (`lib/{data,domain,presentation}`) | Feature-First (`lib/features/<fitur>/{data,domain,presentation}`) | Keputusan Proyek Minggu 7 |
-| :--- | :--- | :--- | :--- |
-| **Skalabilitas Proyek** | Rendah; folder menjadi sangat sesak saat jumlah entitas bertambah. | Sangat tinggi; setiap fitur terisolasi dan mandiri (*modular*). | **Feature-First**: Memudahkan navigasi dan pengembangan per modul. |
-| **Kemudahan Penghapusan/Pemisahan Fitur** | Sulit; menghapus fitur membutuhkan pencarian file di 3 folder global berbeda. | Sangat mudah; cukup menghapus atau memindahkan 1 folder fitur. | **Feature-First**: Menjaga kohesi tinggi antar-layer dalam satu fitur. |
-| **Kesesuaian Ukuran Tim** | Cocok untuk pengembang tunggal pada aplikasi sangat kecil (1-2 layar). | Sangat ideal untuk tim multi-developer (mencegah merge conflict). | **Feature-First**: Sesuai standar industri Flutter modern. |
-| **Overhead Boilerplate** | Rendah; struktur folder dangkal. | Sedang; memiliki folder `domain`, `data`, dan `presentation` per fitur. | Diterapkan secara seimbang dengan hanya membuat use case pada logika bernilai bisnis. |
+
+| Kriteria / Aspek                          | Layer-First (`lib/{data,domain,presentation}`)                                | Feature-First (`lib/features/<fitur>/{data,domain,presentation}`)       | Keputusan Proyek Minggu 7                                                             |
+| :------------------------------------------ | :------------------------------------------------------------------------------ | :------------------------------------------------------------------------ | :-------------------------------------------------------------------------------------- |
+| **Skalabilitas Proyek**                   | Rendah; folder menjadi sangat sesak saat jumlah entitas bertambah.            | Sangat tinggi; setiap fitur terisolasi dan mandiri (*modular*).         | **Feature-First**: Memudahkan navigasi dan pengembangan per modul.                    |
+| **Kemudahan Penghapusan/Pemisahan Fitur** | Sulit; menghapus fitur membutuhkan pencarian file di 3 folder global berbeda. | Sangat mudah; cukup menghapus atau memindahkan 1 folder fitur.          | **Feature-First**: Menjaga kohesi tinggi antar-layer dalam satu fitur.                |
+| **Kesesuaian Ukuran Tim**                 | Cocok untuk pengembang tunggal pada aplikasi sangat kecil (1-2 layar).        | Sangat ideal untuk tim multi-developer (mencegah merge conflict).       | **Feature-First**: Sesuai standar industri Flutter modern.                            |
+| **Overhead Boilerplate**                  | Rendah; struktur folder dangkal.                                              | Sedang; memiliki folder `domain`, `data`, dan `presentation` per fitur. | Diterapkan secara seimbang dengan hanya membuat use case pada logika bernilai bisnis. |
 
 ### 3. Pemetaan File Lama ke Struktur Target Baru
 
-| File Lama | Layer Asal | Tindakan Refactor | Lokasi Target Baru | Alasan Arsitektural |
-| :--- | :--- | :---: | :--- | :--- |
-| `pages/notes_page.dart` | Presentation (Kotor) | Dipecah | `lib/features/notes/presentation/pages/notes_page.dart` | Menghapus pemanggilan database langsung; UI hanya membaca `notesNotifierProvider`. |
-| `data/repositories/note_repository.dart` | Data (+Kontrak) | Dipecah | Kontrak: `lib/features/notes/domain/repositories/note_repository.dart`<br>Impl: `lib/features/notes/data/repositories/note_repository_impl.dart` | Memisahkan abstraksi kontrak dari dependensi konkret SQLite (*Dependency Inversion*). |
-| `data/local/note.dart` | Model (Tercampur) | Dipecah | Entity: `lib/features/notes/domain/entities/note.dart`<br>Model: `lib/features/notes/data/models/note_model.dart` | Entity domain murni bebas dari `toMap`/`fromMap`. Serialisasi hanya ada di Model data. |
-| `data/local/db.dart` | Data | Dipindahkan | `lib/features/notes/data/datasources/database_helper.dart` | Mengisolasi infrastruktur pembuka database di data layer agar tidak mengotori domain. |
-| `format` & `parsing rute` | Presentation | Diekstrak | `lib/core/format.dart` | Fungsi murni bebas widget tree yang dapat diuji tanpa test frame Flutter. |
+
+| File Lama                                | Layer Asal           | Tindakan Refactor | Lokasi Target Baru                                                                                                                           | Alasan Arsitektural                                                                    |
+| :----------------------------------------- | :--------------------- | :-----------------: | :--------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------- |
+| `pages/notes_page.dart`                  | Presentation (Kotor) |      Dipecah      | `lib/features/notes/presentation/pages/notes_page.dart`                                                                                      | Menghapus pemanggilan database langsung; UI hanya membaca `notesNotifierProvider`.     |
+| `data/repositories/note_repository.dart` | Data (+Kontrak)      |      Dipecah      | Kontrak: `lib/features/notes/domain/repositories/note_repository.dart`Impl: `lib/features/notes/data/repositories/note_repository_impl.dart` | Memisahkan abstraksi kontrak dari dependensi konkret SQLite (*Dependency Inversion*).  |
+| `data/local/note.dart`                   | Model (Tercampur)    |      Dipecah      | Entity: `lib/features/notes/domain/entities/note.dart`Model: `lib/features/notes/data/models/note_model.dart`                                | Entity domain murni bebas dari `toMap`/`fromMap`. Serialisasi hanya ada di Model data. |
+| `data/local/db.dart`                     | Data                 |    Dipindahkan    | `lib/features/notes/data/datasources/database_helper.dart`                                                                                   | Mengisolasi infrastruktur pembuka database di data layer agar tidak mengotori domain.  |
+| `format` & `parsing rute`                | Presentation         |     Diekstrak     | `lib/core/format.dart`                                                                                                                       | Fungsi murni bebas widget tree yang dapat diuji tanpa test frame Flutter.              |
 
 ### 4. Tabel AI Verification Checklist & Temuan Teknis
 
-| No | Poin Verifikasi Checklist | Status | Catatan Temuan & Analisis Teknis |
-| :--- | :--- | :---: | :--- |
-| 1 | **Apakah interface repository tinggal di domain dan impl di data?** | ✅ Lolos | Kontrak abstrak `NoteRepository` berada di `domain/repositories/`, sedangkan implementasinya `NoteRepositoryImpl` berada di `data/repositories/`. AI yang menggabungkan keduanya ditolak tegas. |
-| 2 | **Apakah domain bebas import Flutter / Dio / SQLite / Firebase?** | ✅ Lolos | Diverifikasi dengan perintah grep sterilitas: nol hasil import framework luar pada folder `domain/` dan `lib/core/`. |
-| 3 | **Apakah AI membuat use case untuk tiap CRUD satu-baris?** | ❌ Ditolak (Disaring) | **Ditolak sebagai over-engineering.** Operasi CRUD satu baris tanpa aturan bisnis (seperti delete murni) cukup diteruskan sederhana, sedangkan use case wajib menyertakan validasi bisnis (seperti validasi panjang judul dan sanitasi input pada `AddNote`). |
-| 4 | **Apakah entity bebas mapping (`toMap`/`fromMap`/`toJson`)?** | ✅ Lolos | Entitas `Note` dan `Announcement` murni immutable tanpa logika database/JSON. Serialisasi diisolasi penuh di `NoteModel` dan `AnnouncementModel`. |
-| 5 | **Apakah wiring DI terpusat di Riverpod tanpa `new Repository()` di Widget?** | ✅ Lolos | Seluruh dependensi disuntikkan deklaratif lewat `noteRepositoryProvider`, `getNotesProvider`, dan `announcementsNotifierProvider`. |
-| 6 | **Apakah penanganan error menggunakan domain Failure bertipe?** | ✅ Lolos | Menggunakan Dart Records `({T? data, Failure? failure})` untuk penanganan error tipe aman tanpa exception yang bocor ke UI. |
+
+| No | Poin Verifikasi Checklist                                                     |        Status        | Catatan Temuan & Analisis Teknis                                                                                                                                                                                                                              |
+| :--- | :------------------------------------------------------------------------------ | :---------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1  | **Apakah interface repository tinggal di domain dan impl di data?**           |       ✅ Lolos       | Kontrak abstrak `NoteRepository` berada di `domain/repositories/`, sedangkan implementasinya `NoteRepositoryImpl` berada di `data/repositories/`. AI yang menggabungkan keduanya ditolak tegas.                                                               |
+| 2  | **Apakah domain bebas import Flutter / Dio / SQLite / Firebase?**             |       ✅ Lolos       | Diverifikasi dengan perintah grep sterilitas: nol hasil import framework luar pada folder `domain/` dan `lib/core/`.                                                                                                                                          |
+| 3  | **Apakah AI membuat use case untuk tiap CRUD satu-baris?**                    | ❌ Ditolak (Disaring) | **Ditolak sebagai over-engineering.** Operasi CRUD satu baris tanpa aturan bisnis (seperti delete murni) cukup diteruskan sederhana, sedangkan use case wajib menyertakan validasi bisnis (seperti validasi panjang judul dan sanitasi input pada `AddNote`). |
+| 4  | **Apakah entity bebas mapping (`toMap`/`fromMap`/`toJson`)?**                 |       ✅ Lolos       | Entitas `Note` dan `Announcement` murni immutable tanpa logika database/JSON. Serialisasi diisolasi penuh di `NoteModel` dan `AnnouncementModel`.                                                                                                             |
+| 5  | **Apakah wiring DI terpusat di Riverpod tanpa `new Repository()` di Widget?** |       ✅ Lolos       | Seluruh dependensi disuntikkan deklaratif lewat `noteRepositoryProvider`, `getNotesProvider`, dan `announcementsNotifierProvider`.                                                                                                                            |
+| 6  | **Apakah penanganan error menggunakan domain Failure bertipe?**               |       ✅ Lolos       | Menggunakan Dart Records `({T? data, Failure? failure})` untuk penanganan error tipe aman tanpa exception yang bocor ke UI.                                                                                                                                   |
 
 ### 5. Keputusan Teknis Mandiri (Refinement)
 
@@ -208,8 +218,9 @@ Seluruh 19 pengujian unit dan widget lulus 100% tanpa error (`flutter test`):
 
 > **Jawaban:**
 > Berdasarkan prinsip **Dependency Inversion Principle (DIP)** dan aturan Clean Architecture, lapisan inti bisnis (*Domain*) adalah pemilik aturan sistem dan tidak boleh bergantung pada detail implementasi luar (*Data* atau *Framework*).
-> 
+>
 > Jika antarmuka diletakkan di `data`:
+>
 > - **Arah dependensi terbalik:** Lapisan `domain` akan dipaksa mengimpor lapisan `data` untuk mengetahui kontrak repository. Hal ini melanggar *The Dependency Rule* karena panah ketergantungan mengarah keluar.
 > - **Kerusakan portabilitas & pengujian:** Domain tidak lagi murni (*pure Dart*). Menguji logika bisnis use case akan menyeret dependensi luar (seperti driver SQLite atau Dio), sehingga pengujian unit menjadi lambat, rapuh, dan tidak dapat dijalankan secara terisolasi.
 > - **Kopling tinggi:** Penggantian teknologi penyimpanan (misalnya migrasi dari SQLite ke Hive atau Supabase) akan merusak modul domain. Dengan meletakkan interface di domain, lapisan data-lah yang tunduk pada kontrak yang ditentukan oleh domain.
@@ -219,6 +230,7 @@ Seluruh 19 pengujian unit dan widget lulus 100% tanpa error (`flutter test`):
 ### 2. Kapan use case benar-benar dibutuhkan, dan kapan repository langsung ke notifier sudah cukup?
 
 > **Jawaban:**
+>
 > - **Use case benar-benar dibutuhkan ketika:**
 >   1. Operasi melibatkan **aturan bisnis non-trivial** (seperti validasi format judul, otorisasi peran pengguna, transformasi data, atau sanitasi input).
 >   2. Operasi **mengorkestrasi lebih dari satu repository** (misalnya saat mengambil data pengguna dari `AuthRepository` lalu menyinkronkan data catatan dari `NoteRepository`).
@@ -231,6 +243,7 @@ Seluruh 19 pengujian unit dan widget lulus 100% tanpa error (`flutter test`):
 ### 3. Apa biaya over-engineering (use case per CRUD satu-baris) bagi tim kecil? Kapan biayanya sepadan?
 
 > **Jawaban:**
+>
 > - **Biaya bagi tim kecil (*The Cost of Over-Engineering*):**
 >   - **Proliferasi file berlebih:** Jumlah file melonjak 3 hingga 4 kali lipat (misal `create_note.dart`, `get_note.dart`, `update_note.dart`, `delete_note.dart` hanya berisi 3 baris fungsi delegasi).
 >   - **Waktu onboarding lambat:** Pengembang baru menghabiskan energi menelusuri rantai pemanggilan berlapis (*indirection overhead*) tanpa menemukan logika bisnis yang bermakna.
@@ -243,6 +256,7 @@ Seluruh 19 pengujian unit dan widget lulus 100% tanpa error (`flutter test`):
 ### 4. Bagian mana dari usulan AI yang Anda tolak atau sederhanakan, dan mengapa?
 
 > **Jawaban:**
+>
 > - **Menolak Pembuatan Use Case untuk Seluruh CRUD Sederhana:** AI cenderung mengusulkan pembuatan use case terpisah untuk setiap aksi primitif (`FetchNoteById`, `GetAllNotes`, `DeleteNote`, `UpdateNote`). Bagian ini disederhanakan: use case diprioritaskan pada operasi yang memiliki aturan bisnis nyata (seperti `AddNote` dengan validasi panjang dan sanitasi input, serta `GetAnnouncements` dengan logika penyaringan kategori).
 > - **Menolak Library Eksternal Tambahan (fpdart / dartz):** AI mengusulkan penambahan package `dartz` untuk tipe `Either<Failure, T>`. Usulan ini ditolak untuk menghindari penambahan dependensi pihak ketiga; sebagai gantinya dimanfaatkan fitur bawaan **Dart 3 Records** bertipe `({T? data, Failure? failure})` yang bersih, ekspresif, dan berkinerja tinggi.
 > - **Menolak Struktur Gabungan Domain & Data:** Draf awal AI sempat menyatukan interface repository dan implementasinya dalam satu direktori `repositories/`. Usulan ini ditolak tegas karena merusak prinsip pemisahan interface domain dan implementasi data.
