@@ -20,6 +20,7 @@ jobs:
           - _11_week_11_performance_optimization
           - _12_week_12_testing_quality_assurance
           - _13_week_13_ci_cd_automation
+          - _14_week_14_deployment_monitoring
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
